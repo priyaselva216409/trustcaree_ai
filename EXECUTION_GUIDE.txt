@@ -1,0 +1,321 @@
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                                                                  ┃
+┃        TRUSTCARE AI - EXECUTION COMMANDS                        ┃
+┃                                                                  ┃
+┃   Neuro-Symbolic Clinical Decision Support System               ┃
+┃   Status: COMPLETE ✓ - Ready for Deployment                     ┃
+┃                                                                  ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                       🚀 QUICK START                               ║
+╚════════════════════════════════════════════════════════════════════╝
+
+STEP 1: Navigate to project directory
+────────────────────────────────────────────────────────────────────
+   cd C:\Users\Selvapriya\trustcare_ai
+
+
+STEP 2: Launch the system (Choose ONE method)
+────────────────────────────────────────────────────────────────────
+
+   METHOD A - AUTOMATED (RECOMMENDED) ⭐
+   ──────────────────────────────────────
+   python run.py
+   
+   → Automatically installs dependencies
+   → Launches dashboard
+   → Opens at http://localhost:8501
+
+   
+   METHOD B - MANUAL INSTALLATION
+   ──────────────────────────────────────
+   pip install -r requirements.txt
+   streamlit run app.py
+
+   
+   METHOD C - TEST FIRST
+   ──────────────────────────────────────
+   python test_modules.py
+   
+   → Runs comprehensive integration tests
+   → Tests all 5 AI modules
+   → Generates example outputs
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                    📦 INSTALLATION DETAILS                         ║
+╚════════════════════════════════════════════════════════════════════╝
+
+Dependencies to be installed:
+────────────────────────────────────────────────────────────────────
+  ✓ Streamlit (dashboard framework)
+  ✓ Pandas & NumPy (data processing)
+  ✓ Matplotlib (visualization)
+  ✓ Transformers & PyTorch (DistilBERT AI)
+  ✓ Librosa & SciPy (audio processing)
+  ✓ scikit-learn (machine learning)
+  ✓ OpenCV (computer vision)
+
+First installation: 5-10 minutes
+  (Large downloads: torch ~500MB, transformers ~300MB)
+
+Subsequent launches: Instant
+  (Models cached locally)
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                    🧪 TESTING & VALIDATION                         ║
+╚════════════════════════════════════════════════════════════════════╝
+
+Run integration tests:
+────────────────────────────────────────────────────────────────────
+   python test_modules.py
+
+Tests 5 core modules:
+   ✓ Reasoning engine (neuro-symbolic logic)
+   ✓ Text analysis (DistilBERT symptom classification)
+   ✓ Audio analysis (voice processing & vital extraction)
+   ✓ Video simulation (rPPG heart rate generator)
+   ✓ Database operations (audit logging)
+
+
+Run individual module tests:
+────────────────────────────────────────────────────────────────────
+   # Reasoning module
+   python reasoning.py
+   
+   # Text analysis module
+   python ai_text.py
+   
+   # Audio analysis module
+   python ai_audio.py
+   
+   # Video simulation module
+   python ai_video.py
+   
+   # Database module
+   python db.py
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                  📊 DASHBOARD ACCESS                               ║
+╚════════════════════════════════════════════════════════════════════╝
+
+After launching, your browser opens to:
+────────────────────────────────────────────────────────────────────
+   🌐 http://localhost:8501
+
+Main features:
+   📊 Live Vitals (HR, SpO2, Respiration in sidebar)
+   ⚠️  Bias Guard (demographics validation)
+   📹 Live Video Feed (rPPG simulation)
+   🧠 Clinical Reasoning (4 tabs)
+   📝 Text Analysis (symptom input & AI assessment)
+   🎙️ Voice Analysis (vital extraction from speech)
+
+Navigation pages:
+   • 1_Patients - Patient database search
+   • 2_Analytics - Vital trends over time
+   • 3_Logs - Audit log viewer
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                  📚 DOCUMENTATION FILES                            ║
+╚════════════════════════════════════════════════════════════════════╝
+
+README.md
+   → System overview & quick start
+   → Architecture explanation
+   → Performance benchmarks
+   
+SETUP.md
+   → Detailed installation guide
+   → Module usage examples
+   → Production deployment options
+   → Troubleshooting guide
+   
+COMPLETION_SUMMARY.md
+   → Complete implementation status
+   → All features checklist
+   → Code statistics
+   
+QUICK_REFERENCE.txt
+   → Commands cheat sheet
+   → Medical thresholds
+   → Usage examples
+   → Troubleshooting
+
+test_modules.py
+   → Integration test suite
+   → Example usage for each module
+   → Expected output examples
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                 🔧 TROUBLESHOOTING                                 ║
+╚════════════════════════════════════════════════════════════════════╝
+
+❌ "ModuleNotFoundError: No module named 'transformers'"
+───────────────────────────────────────────────────────────────────
+   Solution:  pip install transformers torch
+   Note:      Large download (~1.5GB), first-time only
+
+
+❌ "No module named 'librosa'"
+───────────────────────────────────────────────────────────────────
+   Solution:  pip install librosa soundfile
+
+
+❌ "Port 8501 already in use"
+───────────────────────────────────────────────────────────────────
+   Solution:  streamlit run app.py --server.port=8502
+   Or kill:   lsof -ti:8501 | xargs kill (Mac/Linux)
+   Or use:    netstat -ano | findstr :8501 (Windows)
+
+
+❌ "First run is very slow"
+───────────────────────────────────────────────────────────────────
+   Reason:    Transformers model downloads (~500MB)
+   Solution:  Wait 5-10 minutes, subsequent runs instant
+   Status:    Check terminal for download progress
+
+
+❌ "ImportError when importing modules"
+───────────────────────────────────────────────────────────────────
+   Solution:  Make sure in trustcare_ai directory
+             cd C:\Users\Selvapriya\trustcare_ai
+             python test_modules.py
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                  🎯 WHAT TO EXPECT                                 ║
+╚════════════════════════════════════════════════════════════════════╝
+
+When you launch:
+────────────────────────────────────────────────────────────────────
+
+1️⃣  FIRST LAUNCH (5-10 minutes)
+   → Dependencies install quietly
+   → Streamlit starts
+   → Browser opens to dashboard
+   → Transformers model downloads (first-time only)
+
+2️⃣  DASHBOARD LOADS
+   → Sidebar shows Live Vitals
+   → Main area shows Clinical Reasoning
+   → Tabs for Observations, Analysis, Recommendations, Input
+   → Navigation pages available
+
+3️⃣  INTERACT WITH SYSTEM
+   → View live vital signs (simulated with rPPG)
+   → Test text analysis (enter symptoms)
+   → Test voice analysis (enter transcribed speech)
+   → View audit logs on pages/3_Logs.py
+   → Browse patients on pages/1_Patients.py
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                  💡 EXAMPLE WORKFLOWS                              ║
+╚════════════════════════════════════════════════════════════════════╝
+
+SCENARIO 1: Test Critical SpO2 Override
+────────────────────────────────────────────────────────────────────
+In dashboard Text/Audio Input section:
+   Input: "HR is 85, SpO2 is 92 percent"  ⚠️
+
+Expected:
+   → AI Analysis shows: CRITICAL
+   → Trace: "Low SpO2 detected → Symbolic Rule Override"
+   → Action: "Immediate oxygen therapy required"
+   → Note: Rule OVERRIDES AI prediction due to medical safety
+
+
+SCENARIO 2: Test Symptom Classification
+────────────────────────────────────────────────────────────────────
+In dashboard Text Input:
+   Input: "Patient reports severe chest pain and shortness of breath"
+
+Expected:
+   → Risk Score: ~0.85 (CRITICAL)
+   → Symptoms: cardiac_disease, respiratory_disease
+   → Recommendations: ECG, continuous monitoring
+
+
+SCENARIO 3: Test Voice Analysis
+────────────────────────────────────────────────────────────────────
+In dashboard Voice Input:
+   Input: "Heart rate is 92 beats per minute, SpO2 is 96 percent"
+
+Expected:
+   → Extracted: HR=92, SpO2=96
+   → Urgency: LOW
+   → Recommendations: Continue routine monitoring
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                  🔐 SECURITY NOTE                                  ║
+╚════════════════════════════════════════════════════════════════════╝
+
+This is a DEMONSTRATION system for:
+   ✓ Research & education
+   ✓ Proof of concept
+   ✓ Integration testing
+   ✓ Clinical workflows
+
+For production medical use:
+   ⚠️  Requires regulatory approval (FDA/CE Mark)
+   ⚠️  HIPAA compliance modifications (data encryption, etc.)
+   ⚠️  Clinical validation on real patient data
+   ⚠️  Medical device classification & documentation
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                  📞 GETTING HELP                                   ║
+╚════════════════════════════════════════════════════════════════════╝
+
+For questions about:
+────────────────────────────────────────────────────────────────────
+
+Installation issues
+   → See SETUP.md "Prerequisites" section
+   → Check "Troubleshooting" above
+
+How to use modules
+   → Run: python test_modules.py
+   → See example outputs for each module
+
+Deployment options
+   → Read SETUP.md "Production Deployment" section
+   → Docker, Cloud, API examples included
+
+Medical thresholds
+   → See QUICK_REFERENCE.txt "Critical Thresholds"
+   → Modify in reasoning.py for your needs
+
+Code documentation
+   → Check inline docstrings in each file
+   → Run: python -c "import reasoning; help(reasoning)"
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                  🎉 YOU'RE ALL SET!                                ║
+╚════════════════════════════════════════════════════════════════════╝
+
+Now run:
+────────────────────────────────────────────────────────────────────
+
+   cd C:\Users\Selvapriya\trustcare_ai
+   python run.py
+
+Or:
+   pip install -r requirements.txt
+   streamlit run app.py
+
+
+Dashboard will open at: http://localhost:8501
+
+Enjoy TrustCare AI! 🏥
+
+═══════════════════════════════════════════════════════════════════════

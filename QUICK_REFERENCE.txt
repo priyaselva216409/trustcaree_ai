@@ -1,0 +1,236 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║                    TrustCare AI - Quick Reference                 ║
+║                                                                   ║
+║   Neuro-Symbolic Clinical Decision Support System                ║
+║   Combining Medical Rules + AI for Safe Clinical Decisions       ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ INSTALLATION & LAUNCH                                           ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Change to project directory
+cd C:\Users\Selvapriya\trustcare_ai
+
+# Option 1: Automated setup (RECOMMENDED)
+python run.py
+
+# Option 2: Manual installation
+pip install -r requirements.txt
+streamlit run app.py
+
+# Option 3: Run tests first
+python test_modules.py
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ MODULE USAGE EXAMPLES                                           ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+🧠 REASONING (Neuro-Symbolic Rules)
+────────────────────────────────────
+from reasoning import get_clinical_reasoning
+
+vitals = {
+    "heart_rate": 85,
+    "spo2": 92,           # ⚠️ CRITICAL: < 94%
+    "respiration": 18,
+    "temperature": 37.2
+}
+
+risk_level, trace = get_clinical_reasoning(vitals)
+# Returns: ("CRITICAL", ReasoningTrace object)
+# Symbolic rule OVERRIDES AI prediction due to low SpO2!
+
+📝 TEXT ANALYSIS (DistilBERT)
+──────────────────────────────
+from ai_text import ClinicalTextAnalyzer
+
+analyzer = ClinicalTextAnalyzer()
+
+# Classify symptoms
+text = "Severe chest pain and shortness of breath"
+risk_score, risk_level = analyzer.calculate_symptom_risk_score(text)
+# Returns: (0.85, "CRITICAL")
+
+# Get detailed analysis
+analysis = analyzer.analyze_symptoms(text)
+# Returns: {"symptoms_detected": {...}, "recommendations": [...]}
+
+🎙️ AUDIO ANALYSIS (Voice Processing)
+──────────────────────────────────────
+from ai_audio import ClinicalAudioAnalyzer
+
+analyzer = ClinicalAudioAnalyzer()
+
+# Extract vitals from speech
+voice = "Heart rate is 92, SpO2 is 96 percent"
+vitals = analyzer.extract_vitals_from_speech(voice)
+# Returns: {"heart_rate": 92, "spo2": 96}
+
+# Analyze urgency
+urgency, confidence = analyzer.assess_urgency_from_speech(voice)
+# Returns: ("LOW", 0.95)
+
+📹 VIDEO (rPPG Heart Rate Simulation)
+──────────────────────────────────────
+from ai_video import simulate_live_heart_rate_stream
+
+# Generate realistic heart rate stream
+for sample in simulate_live_heart_rate_stream(duration_seconds=30):
+    print(f"HR: {sample['heart_rate_bpm']} BPM")
+    print(f"SpO2: {sample['spo2_percent']}%")
+
+💾 DATABASE (Audit Logging)
+────────────────────────────
+from db import ClinicalAuditLog
+
+audit_log = ClinicalAuditLog()
+
+# Log a clinical session
+audit_log.log_clinical_session(
+    patient_id="PT-2026-001",
+    vitals={"heart_rate": 85, "spo2": 96.5},
+    ai_diagnosis="STABLE",
+    reasoning_trace=["Check thresholds", "All normal"],
+    confidence_score=0.92
+)
+
+# Retrieve logs
+logs = audit_log.get_patient_logs("PT-2026-001")
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ CRITICAL MEDICAL THRESHOLDS                                     ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+⚠️  SYMBOLIC RULE TRIGGERS (Override AI):
+
+  SpO2 < 94%
+  → Risk: CRITICAL
+  → Action: Immediate respiratory assessment & O2 therapy
+  → Trace: "Low SpO2 detected → Symbolic Rule Override → Respiratory Risk"
+
+  Heart Rate > 130 or < 40 BPM
+  → Risk: CRITICAL
+  → Action: ECG & cardiac monitoring
+  → Rule: "HEART_RATE_CRITICAL"
+
+  Temperature > 39.5°C
+  → Risk: CRITICAL
+  → Action: Sepsis screening, blood cultures
+  → Rule: "TEMPERATURE_CRITICAL_HIGH"
+
+  Heart Rate 110-130 or 40-60 BPM
+  → Risk: HIGH
+  → Action: Cardiac monitoring
+  → Rule: "HEART_RATE_WARNING"
+
+  SpO2 94-95%
+  → Risk: HIGH
+  → Action: Close monitoring, consider supplemental O2
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ DASHBOARD NAVIGATION                                            ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Home Page (app.py)
+├─ Sidebar: Live Vitals (HR, SpO2, Respiration)
+├─ Bias Guard: Demographics validation
+├─ Live Video Feed: rPPG placeholder
+└─ Tabs:
+   ├─ Observations: Patient status
+   ├─ AI Analysis: Detailed reasoning from modules
+   ├─ Recommendations: Clinical actions
+   └─ Text/Audio Input: Interactive AI testing
+
+Pages
+├─ 1_Patients: Search & filter patient database
+├─ 2_Analytics: Vital trends over time (24h, 7d, 30d, etc.)
+└─ 3_Logs: Audit log viewer with export (CSV/JSON)
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ TROUBLESHOOTING                                                 ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+❌ "ModuleNotFoundError: No module named 'transformers'"
+✓  pip install transformers torch
+
+❌ "No module named 'librosa'"
+✓  pip install librosa soundfile
+
+❌ Port 8501 already in use
+✓  streamlit run app.py --server.port=8502
+
+❌ Slow startup on first run
+✓  Normal: Transformers model downloads (~500MB)
+✓  Subsequent runs are instant
+
+❌ ImportError when importing modules
+✓  Make sure you're in the trustcare_ai directory
+✓  Or: python -c "import sys; sys.path.insert(0, '.'); import reasoning"
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ KEY CONCEPTS                                                    ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+🔹 NEURO-SYMBOLIC REASONING
+   Medical safety-critical decisions ➜ Use hard rules (symbolic)
+   Flexible pattern recognition ➜ Use neural networks (AI)
+   Trust Layer: Rules override AI when life-critical
+
+🔹 ZERO-SHOT CLASSIFICATION
+   DistilBERT can classify text without training examples
+   Example: "chest pain" → classified as "cardiac_disease"
+
+🔹 rPPG (REMOTE PHOTOPLETHYSMOGRAPHY)
+   Extract heart rate from video without contact sensors
+   Simulator: Generates realistic 60-100 BPM data with noise
+
+🔹 AUDIT LOGGING
+   Every decision logged to SQLite for HIPAA compliance
+   Trace: AI diagnosis + reasoning + doctor feedback
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ PERFORMANCE TARGETS                                             ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Vital Reasoning (symbolic)      ⚡ 10-50ms      (safety-critical)
+Text Analysis (DistilBERT)       ⏱ 500-800ms    (first request slower)
+Audio Signal Processing          ✓ 100-200ms    (real-time capable)
+Database Operations              ⚡ 20-50ms      (audit logs)
+Dashboard Load                   ✓ 2-3 seconds  (first load)
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ DOCUMENTATION                                                   ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+📖 SETUP.md              Complete installation & deployment guide
+📖 COMPLETION_SUMMARY.md Full system implementation status
+📖 test_modules.py       Integration test suite with examples
+📖 Inline docstrings     Function-level documentation in each module
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ PRODUCTION DEPLOYMENT                                           ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Docker:  See SETUP.md for Dockerfile example
+Cloud:   Use Streamlit Cloud (automatic deployment from repo)
+API:     Wrap modules in FastAPI for backend integration
+Database: Encrypt audit.db in production, use cloud backup
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ CONTACTS & SUPPORT                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Questions? Check:
+• SETUP.md for installation issues
+• test_modules.py for usage examples
+• Module docstrings: python -c "import reasoning; help(reasoning)"
+• Streamlit docs: https://docs.streamlit.io/
+
+═══════════════════════════════════════════════════════════════════════
+
+                         🚀 Ready to Launch!
+
+                    streamlit run app.py
+
+═══════════════════════════════════════════════════════════════════════
